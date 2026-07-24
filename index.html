@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQ Тест</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Стартовый экран -->
+  <div id="start-screen" class="screen active">
+    <div class="card">
+      <div class="brain-icon">🧠</div>
+      <h1>Тест на IQ</h1>
+      <p class="subtitle">15 вопросов · ~5 минут</p>
+      <p class="description">Проверьте свои логические, математические и пространственные способности. Отвечайте внимательно — каждый вопрос засчитывается один раз.</p>
+      <button class="btn btn-primary" onclick="startTest()">Начать тест</button>
+    </div>
+  </div>
+
+  <!-- Экран теста -->
+  <div id="test-screen" class="screen">
+    <div class="test-wrapper">
+      <header class="test-header">
+        <div class="progress-info">
+          <span id="question-counter">Вопрос 1 из 15</span>
+          <span id="timer">⏱ 00:00</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="question-card" id="question-card">
+        <p class="question-text" id="question-text"></p>
+        <div class="options" id="options"></div>
+        <button class="btn btn-next" id="next-btn" onclick="nextQuestion()" disabled>Следующий →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Экран результата -->
+  <div id="result-screen" class="screen">
+    <div class="card result-card">
+      <div class="iq-circle" id="iq-circle">
+        <span class="iq-number" id="iq-number">0</span>
+        <span class="iq-label">IQ</span>
+      </div>
+      <h2 id="result-title"></h2>
+      <p id="result-description"></p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="correct-count">0</span>
+          <span class="stat-label">Правильных</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="wrong-count">0</span>
+          <span class="stat-label">Неверных</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="time-spent">0с</span>
+          <span class="stat-label">Время</span>
+        </div>
+      </div>
+      <div class="scale-bar">
+        <div class="scale-fill" id="scale-fill"></div>
+        <div class="scale-marker" id="scale-marker"></div>
+      </div>
+      <div class="scale-labels">
+        <span>70</span><span>85</span><span>100</span><span>115</span><span>130</span><span>145+</span>
+      </div>
+      <button class="btn btn-primary" onclick="restartTest()">Пройти ещё раз</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
